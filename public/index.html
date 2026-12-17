@@ -47,6 +47,11 @@ tr:last-child td{border-bottom:0}
 .pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
 .pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
 .empty{padding:22px;text-align:center;color:var(--mu)}
+.srv{display:inline-block;padding:3px 9px;border-radius:10px;font-size:12px;font-weight:600;background:var(--ac2);color:var(--mu)}
+.srv.on{background:var(--okbg);color:var(--ok)}
+.srv.off{background:var(--badbg);color:var(--bad)}
+.banner{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--warnbg);color:var(--warn);border-top:1px solid var(--am);padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.banner[hidden]{display:none}
 #modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
 #modal.on{display:flex}
 .box{background:var(--card);border-radius:10px;padding:18px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
@@ -78,12 +83,13 @@ tr:last-child td{border-bottom:0}
 <div class="wrap">
   <div class="top">
     <div><h1>Leaf to Lot</h1><div class="sub">Leaf, made tea, packaging, fuel and spares in one place</div></div>
-    <div style="text-align:right"><button class="btn" onclick="openMove()">Record movement</button><div class="sub" id="who"></div></div>
+    <div style="text-align:right"><span id="srv" class="srv">Checking…</span> <button class="btn" onclick="openMove()">Record movement</button><div class="sub" id="who"></div></div>
   </div>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div id="app"></div>
   <div class="foot"><span class="mgr">Export CSV: <a href="/api/export/items.csv">Items</a>, <a href="/api/export/movements.csv">Movements</a>, <a href="/api/export/batches.csv">Batches</a>, <a href="/api/export/sales.csv">All sales</a>, <a href="/api/export/suppliers.csv">Suppliers</a><br></span><button onclick="openPw()">Change password</button> <button onclick="logout()">Sign out</button></div>
 </div>
+<div id="banner" class="banner" hidden><span id="banner-msg"></span><button class="btn sm" onclick="checkServer()">Retry</button></div>
 <div id="report"></div>
 <div id="login"><form class="box" onsubmit="return doLogin(event)"><h2>Leaf to Lot</h2><div class="f">Username<input id="l_u" autocomplete="username" autocapitalize="none" required></div><div class="f">Password<input id="l_p" type="password" autocomplete="current-password" required></div><div class="err" id="l_e"></div><button class="btn" style="width:100%">Sign in</button></form></div>
 <div id="modal" onclick="if(event.target===this)closeM()"><div class="box" id="box"></div></div>
@@ -108,20 +114,28 @@ function status(i){
 }
 
 async function api(m,u,b){
-  var r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined,credentials:"same-origin"});
+  var r;
+  try{ r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined,credentials:"same-origin"}); }
+  catch(e){ var ne=new Error("Can't reach the server — check that Leaf to Lot is running, then click Retry."); ne.network=true; throw ne; }
   var j={};try{j=await r.json()}catch(e){}
   if(r.status===401&&u!=="/api/login"){showLogin();throw new Error("Sign in required")}
   if(!r.ok)throw new Error(j.error||"Request failed");
   return j;
 }
 async function send(m,u,b){try{await api(m,u,b);closeM();await refresh()}catch(e){var x=$("#err");if(x)x.textContent=e.message}}
-async function refresh(){var s=await api("GET","/api/state");S=s;ME=s.me;NM=s.names;$("#login").classList.remove("on");render()}
+async function refresh(){var s=await api("GET","/api/state");S=s;ME=s.me;NM=s.names;setServer(true);$("#login").classList.remove("on");render()}
+function setServer(on,msg){
+  var el=$("#srv"); if(el){el.textContent=on?"Server on":"Server offline";el.className="srv "+(on?"on":"off");}
+  var b=$("#banner");
+  if(b){ if(on){b.hidden=true;} else { b.hidden=false; $("#banner-msg").textContent=msg||"Can't reach the server. Its backend isn't running, or this tab is on the wrong port. Reopen Leaf to Lot from its shortcut, then click Retry."; } }
+}
+async function checkServer(){ try{ await api("GET","/api/state"); setServer(true); if(ME) await refresh(); return true; } catch(e){ if(e&&e.network)setServer(false); else setServer(true); return false; } }
 function showLogin(){ME=null;$("#app").innerHTML="";$("#tabs").innerHTML="";$("#who").textContent="";closeM();$("#login").classList.add("on")}
 async function doLogin(e){e.preventDefault();$("#l_e").textContent="";try{await api("POST","/api/login",{username:$("#l_u").value,password:$("#l_p").value});$("#l_p").value="";await refresh();if(ME.must_change)openPw(true)}catch(x){$("#l_e").textContent=x.message}return false}
 async function logout(){try{await api("POST","/api/logout")}catch(e){}showLogin()}
 function openPw(force){showM('<h2>Change password</h2>'+(force?'<p class="mu">Choose a new password before you continue.</p>':'')+'<div class="f">Current password<input id="w_o" type="password" autocomplete="current-password"></div><div class="f">New password (8+ characters)<input id="w_n" type="password" autocomplete="new-password"></div>'+btns("doPw()","Save password"))}
 function doPw(){send("POST","/api/password",{old:$("#w_o").value,new:$("#w_n").value})}
-async function boot(){try{await refresh()}catch(e){showLogin()}setInterval(function(){var a=document.activeElement&&document.activeElement.tagName;if(ME&&!document.hidden&&!$("#modal").classList.contains("on")&&a!=="INPUT"&&a!=="SELECT")refresh().catch(function(){})},30000)}
+async function boot(){try{await refresh()}catch(e){showLogin();if(e&&e.network)setServer(false);else setServer(true)}setInterval(function(){var a=document.activeElement&&document.activeElement.tagName;if(ME&&!document.hidden&&!$("#modal").classList.contains("on")&&a!=="INPUT"&&a!=="SELECT"&&a!=="TEXTAREA")refresh().catch(function(e){if(e&&e.network)setServer(false);else setServer(true)});},30000);checkServer()}
 function norm(){["items","log","suppliers","batches","sales","users"].forEach(function(k){S[k]=S[k]||[]})}
 
 

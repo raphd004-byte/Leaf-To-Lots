@@ -38,7 +38,7 @@ const bad = m => new HttpErr(400, m);
 const r3 = x => Math.round(x * 1000) / 1000;
 const pad = n => String(n).padStart(2, "0");
 const str = (v, max = 120) => String(v == null ? "" : v).trim().slice(0, max);
-const num = v => (typeof v === "number" && isFinite(v) ? v : NaN);
+const num = v => { const n = typeof v === "string" ? parseFloat(v) : v; return (typeof n === "number" && isFinite(n) ? n : NaN); };
 const today = () => new Date().toISOString().slice(0, 10);
 const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && !isNaN(new Date(d));
 function wkOf(d) {

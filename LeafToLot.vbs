@@ -1,6 +1,6 @@
 Option Explicit
 ' Leaf to Lot launcher: starts the server hidden, then opens the app in its own window.
-Const PORT = "8080"
+Const PORT = "3000"
 Dim sh, fso, dir, i
 Set sh = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
