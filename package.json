@@ -1,0 +1,19 @@
+{
+  "name": "tea-factory-inventory",
+  "version": "1.1.0",
+  "description": "Inventory, batch, yield, supplier and weekly sales system for a tea processing factory",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "backup": "node backup.js",
+    "make-cert": "node make-cert.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "selfsigned": "^5.5.0"
+  },
+  "license": "UNLICENSED"
+}

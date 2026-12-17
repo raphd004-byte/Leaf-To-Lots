@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leaf to Lot</title><link rel="icon" href="/leaf.ico"><link rel="icon" href="/leaf.ico">
+<style>
+:root{--bg:#f1f4ef;--card:#fff;--tx:#17231b;--mu:#5a6a5f;--bd:#d9e0d6;--ac:#23422e;--ac2:#e4eee6;--am:#a85a12;--warn:#9a5b00;--warnbg:#ffefcf;--bad:#a8231b;--badbg:#fde3e0;--ok:#23603a;--okbg:#dff0e3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101712;--card:#18221b;--tx:#e6eee8;--mu:#96a79b;--bd:#2c3a30;--ac:#7fc08f;--ac2:#22332a;--am:#e49a52;--warn:#f0b44f;--warnbg:#3a2d12;--bad:#ff8f84;--badbg:#401c18;--ok:#8fd4a3;--okbg:#1d3524;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101712;--card:#18221b;--tx:#e6eee8;--mu:#96a79b;--bd:#2c3a30;--ac:#7fc08f;--ac2:#22332a;--am:#e49a52;--warn:#f0b44f;--warnbg:#3a2d12;--bad:#ff8f84;--badbg:#401c18;--ok:#8fd4a3;--okbg:#1d3524;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mu);font-size:13px;margin-top:2px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--bd);margin-bottom:16px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 14px;font:inherit;font-weight:600;color:var(--mu);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ac);border-bottom-color:var(--am)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--am);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
+.kpi span{color:var(--mu);font-size:13px}
+.kpi.alert b{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:14px}
+.card h2{font-size:15px;margin:0 0 10px}
+.bar{display:grid;grid-template-columns:130px 1fr 90px;gap:8px;align-items:center;margin:7px 0;font-size:13px}
+.bar i{display:block;height:10px;background:var(--ac);border-radius:2px}
+.bar em{font-style:normal;text-align:right;color:var(--mu)}
+.row{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid var(--bd);font-size:14px}
+.row:first-of-type{border-top:0}
+.mu{color:var(--mu)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:6px;background:var(--card);color:var(--tx);min-width:0}
+.btn{font:inherit;font-weight:600;padding:8px 12px;border-radius:6px;border:1px solid var(--ac);background:var(--ac);color:var(--card);cursor:pointer}
+.btn.sec{background:transparent;color:var(--ac)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--bd);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}
+th{font-size:13px;color:var(--mu);font-weight:600;background:var(--ac2)}
+td.n,th.n{text-align:right}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}
+.empty{padding:22px;text-align:center;color:var(--mu)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}
+.box{background:var(--card);border-radius:10px;padding:18px;width:100%;max-width:440px;max-height:92vh;overflow:auto}
+.box h2{margin:0 0 12px;font-size:18px}
+.f{display:grid;gap:4px;margin-bottom:10px;font-size:13px;color:var(--mu)}
+.f input,.f select{width:100%;color:var(--tx);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.err{color:var(--bad);font-size:13px;min-height:18px;margin-bottom:6px}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+.foot{margin-top:20px;font-size:12px;color:var(--mu)}
+.foot button{background:none;border:0;color:var(--mu);text-decoration:underline;cursor:pointer;font:inherit}
+.clerk .mgr{display:none}
+.foot a{color:var(--mu)}
+#report{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff}
+  .wrap,#modal,#login{display:none!important}
+  #report{display:block;color:#000;font:11pt/1.4 Georgia,"Times New Roman",serif}
+  #report h1{font-size:20pt;margin:0 0 4px}#report h2{font-size:13pt;margin:18px 0 6px}
+  #report table{width:100%;border-collapse:collapse;font-size:10pt}
+  #report th,#report td{border:1px solid #444;padding:4px 6px;text-align:left;color:#000;background:#fff}
+  #report .n{text-align:right}
+}
+#login{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;align-items:center;justify-content:center;padding:16px}#login.on{display:flex}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div><h1>Leaf to Lot</h1><div class="sub">Leaf, made tea, packaging, fuel and spares in one place</div></div>
+    <div style="text-align:right"><button class="btn" onclick="openMove()">Record movement</button><div class="sub" id="who"></div></div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="app"></div>
+  <div class="foot"><span class="mgr">Export CSV: <a href="/api/export/items.csv">Items</a>, <a href="/api/export/movements.csv">Movements</a>, <a href="/api/export/batches.csv">Batches</a>, <a href="/api/export/sales.csv">All sales</a>, <a href="/api/export/suppliers.csv">Suppliers</a><br></span><button onclick="openPw()">Change password</button> <button onclick="logout()">Sign out</button></div>
+</div>
+<div id="report"></div>
+<div id="login"><form class="box" onsubmit="return doLogin(event)"><h2>Leaf to Lot</h2><div class="f">Username<input id="l_u" autocomplete="username" autocapitalize="none" required></div><div class="f">Password<input id="l_p" type="password" autocomplete="current-password" required></div><div class="err" id="l_e"></div><button class="btn" style="width:100%">Sign in</button></form></div>
+<div id="modal" onclick="if(event.target===this)closeM()"><div class="box" id="box"></div></div>
+<script>
+var CATS=["Green leaf","In process","Made tea","Packaging","Fuel & spares","Chemicals & cleaning"];
+var KEY="teafactory-inv-v1";
+var S={items:[],log:[],suppliers:[],batches:[],sales:[],users:[]},ME=null,NM={},tab="dash",q="",fc="All",lowOnly=false,armed=false;
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var fmt=function(x){return Number(x).toLocaleString("en-KE",{maximumFractionDigits:1})};
+var money=function(x){return "KES "+Math.round(x).toLocaleString("en-KE")};
+var today=function(){return new Date().toISOString().slice(0,10)};
+var inDays=function(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+var daysTo=function(d){return d?Math.ceil((new Date(d)-new Date(today()))/864e5):null};
+function status(i){
+  if(i.qty<=0)return["Out","bad"];
+  if(i.qty<=i.reorder)return["Low","warn"];
+  var d=daysTo(i.expiry);
+  if(d!==null&&d<0)return["Expired","bad"];
+  if(d!==null&&d<=30)return["Expiring","warn"];
+  return["OK","ok"];
+}
+
+async function api(m,u,b){
+  var r=await fetch(u,{method:m,headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined,credentials:"same-origin"});
+  var j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&u!=="/api/login"){showLogin();throw new Error("Sign in required")}
+  if(!r.ok)throw new Error(j.error||"Request failed");
+  return j;
+}
+async function send(m,u,b){try{await api(m,u,b);closeM();await refresh()}catch(e){var x=$("#err");if(x)x.textContent=e.message}}
+async function refresh(){var s=await api("GET","/api/state");S=s;ME=s.me;NM=s.names;$("#login").classList.remove("on");render()}
+function showLogin(){ME=null;$("#app").innerHTML="";$("#tabs").innerHTML="";$("#who").textContent="";closeM();$("#login").classList.add("on")}
+async function doLogin(e){e.preventDefault();$("#l_e").textContent="";try{await api("POST","/api/login",{username:$("#l_u").value,password:$("#l_p").value});$("#l_p").value="";await refresh();if(ME.must_change)openPw(true)}catch(x){$("#l_e").textContent=x.message}return false}
+async function logout(){try{await api("POST","/api/logout")}catch(e){}showLogin()}
+function openPw(force){showM('<h2>Change password</h2>'+(force?'<p class="mu">Choose a new password before you continue.</p>':'')+'<div class="f">Current password<input id="w_o" type="password" autocomplete="current-password"></div><div class="f">New password (8+ characters)<input id="w_n" type="password" autocomplete="new-password"></div>'+btns("doPw()","Save password"))}
+function doPw(){send("POST","/api/password",{old:$("#w_o").value,new:$("#w_n").value})}
+async function boot(){try{await refresh()}catch(e){showLogin()}setInterval(function(){var a=document.activeElement&&document.activeElement.tagName;if(ME&&!document.hidden&&!$("#modal").classList.contains("on")&&a!=="INPUT"&&a!=="SELECT")refresh().catch(function(){})},30000)}
+function norm(){["items","log","suppliers","batches","sales","users"].forEach(function(k){S[k]=S[k]||[]})}
+
+
+
+function lowItems(){return S.items.filter(function(i){var s=status(i)[0];return s==="Out"||s==="Low"})}
+function expItems(){return S.items.filter(function(i){var d=daysTo(i.expiry);return d!==null&&d<=30})}
+function pill(i){var s=status(i);return '<span class="pill '+s[1]+'">'+s[0]+'</span>'}
+
+function render(){norm();document.body.className=mgr()?"":"clerk";$("#who").textContent=ME?ME.name+", "+ME.role:"";
+  $("#tabs").innerHTML=[["dash","Overview"],["stock","Stock"],["batches","Batches and yield"],["sales","Sales"],["sup","Suppliers"],["reorder","Reorder list"],["log","Movements"]].concat(mgr()?[["team","Users"]]:[]).map(function(t){
+    return '<button class="tab" role="tab" aria-selected="'+(tab===t[0])+'" onclick="setTab(\''+t[0]+'\')">'+t[1]+'</button>'}).join("");
+  if(!S.items.length&&tab!=="team"){$("#app").innerHTML='<div class="card empty"><p>No items yet. Start with sample tea-factory data or add your own first item.</p><button class="btn mgr" onclick="sampleData()">Load sample data</button> <button class="btn sec mgr" onclick="openItem()">Add first item</button></div>';return}
+  if(tab==="dash")dash();else if(tab==="stock")stock();else if(tab==="batches")batches();else if(tab==="sales")sales();else if(tab==="sup")sup();else if(tab==="team")team();else if(tab==="reorder")reorder();else logv();
+}
+function setTab(t){tab=t;render()}
+
+function dash(){
+  var val=S.items.reduce(function(a,i){return a+i.qty*i.cost},0),low=lowItems(),exp=expItems();
+  var cv=CATS.map(function(c){return[c,S.items.filter(function(i){return i.cat===c}).reduce(function(a,i){return a+i.qty*i.cost},0)]});
+  var mx=Math.max.apply(null,cv.map(function(x){return x[1]}))||1;
+  var recent=S.log.slice(-6).reverse();
+  $("#app").innerHTML=
+  '<div class="kpis"><div class="kpi"><b>'+S.items.length+'</b><span>Items tracked</span></div>'+
+  '<div class="kpi"><b>'+money(val)+'</b><span>Stock value</span></div>'+
+  '<div class="kpi'+(low.length?' alert':'')+'"><b>'+low.length+'</b><span>Items low or out</span></div>'+
+  '<div class="kpi'+(exp.length?' alert':'')+'"><b>'+exp.length+'</b><span>Expiring within 30 days</span></div></div>'+
+  '<div class="grid2"><div class="card"><h2>Stock value by category</h2>'+cv.map(function(x){
+    return '<div class="bar"><span>'+esc(x[0])+'</span><span><i style="width:'+Math.max(2,x[1]/mx*100)+'%"></i></span><em>'+money(x[1])+'</em></div>'}).join("")+'</div>'+
+  '<div class="card"><h2>Needs attention</h2>'+(low.length+exp.length?low.concat(exp.filter(function(i){return low.indexOf(i)<0})).map(function(i){
+    return '<div class="row"><span>'+esc(i.name)+' <span class="mu">'+fmt(i.qty)+' '+i.unit+'</span></span>'+pill(i)+'</div>'}).join(""):'<div class="empty">Nothing needs attention right now.</div>')+'</div>'+
+  '<div class="card"><h2>Recent movements</h2>'+(recent.length?recent.map(function(l){
+    return '<div class="row"><span>'+esc(l.name)+' <span class="mu">'+(l.qty>0?"+":"")+fmt(l.qty)+' '+l.unit+'</span></span><span class="mu">'+new Date(l.t).toLocaleDateString("en-KE")+'</span></div>'}).join(""):'<div class="empty">No movements yet. Use Record movement to start.</div>')+'</div></div>';
+}
+
+function stock(){
+  $("#app").innerHTML='<div class="ctl"><input id="q" type="search" placeholder="Search items or locations" value="'+esc(q)+'" oninput="q=this.value;rows()" style="flex:1;min-width:180px">'+
+  '<select id="fc" onchange="fc=this.value;rows()"><option>All</option>'+CATS.map(function(c){return '<option'+(c===fc?' selected':'')+'>'+esc(c)+'</option>'}).join("")+'</select>'+
+  '<label><input type="checkbox" '+(lowOnly?'checked':'')+' onchange="lowOnly=this.checked;rows()"> Low or out only</label>'+
+  '<button class="btn sec mgr" onclick="openItem()">Add item</button></div><div class="tw" id="tbl"></div>';
+  rows();
+}
+function rows(){
+  var s=q.toLowerCase();
+  var list=S.items.filter(function(i){
+    return (fc==="All"||i.cat===fc)&&(!s||(i.name+" "+i.loc).toLowerCase().indexOf(s)>-1)&&(!lowOnly||["Out","Low"].indexOf(status(i)[0])>-1)});
+  $("#tbl").innerHTML=list.length?'<table><thead><tr><th>Item</th><th>Category</th><th>Location</th><th class="n">On hand</th><th class="n">Reorder at</th><th class="n">Value</th><th>Expiry</th><th>Status</th><th></th></tr></thead><tbody>'+
+  list.map(function(i){return '<tr><td><b>'+esc(i.name)+'</b></td><td>'+esc(i.cat)+'</td><td>'+esc(i.loc)+'</td><td class="n">'+fmt(i.qty)+' '+esc(i.unit)+'</td><td class="n">'+fmt(i.reorder)+'</td><td class="n">'+money(i.qty*i.cost)+'</td><td>'+(i.expiry||'<span class="mu">-</span>')+'</td><td>'+pill(i)+'</td>'+
+  '<td><button class="btn sm" onclick="openMove(\''+i.id+'\',\'in\')">Receive</button> <button class="btn sm sec" onclick="openMove(\''+i.id+'\',\'out\')">Issue</button> <button class="btn sm sec mgr" onclick="openItem(\''+i.id+'\')">Edit</button></td></tr>'}).join("")+'</tbody></table>':'<div class="empty">No items match. Clear the search or add a new item.</div>';
+}
+
+function reorder(){
+  var l=lowItems().map(function(i){var sug=Math.max(0,i.reorder*2-i.qty);return{i:i,sug:sug,c:sug*i.cost}});
+  var tot=l.reduce(function(a,x){return a+x.c},0);
+  $("#app").innerHTML=l.length?'<p class="mu">Suggested quantity brings each item back to twice its reorder level.</p><div class="tw"><table><thead><tr><th>Item</th><th class="n">On hand</th><th class="n">Reorder at</th><th class="n">Suggested order</th><th class="n">Estimated cost</th><th></th></tr></thead><tbody>'+
+  l.map(function(x){return '<tr><td><b>'+esc(x.i.name)+'</b></td><td class="n">'+fmt(x.i.qty)+' '+esc(x.i.unit)+'</td><td class="n">'+fmt(x.i.reorder)+'</td><td class="n">'+fmt(x.sug)+' '+esc(x.i.unit)+'</td><td class="n">'+money(x.c)+'</td><td><button class="btn sm" onclick="openMove(\''+x.i.id+'\',\'in\')">Receive</button></td></tr>'}).join("")+
+  '<tr><td colspan="4"><b>Total estimated cost</b></td><td class="n"><b>'+money(tot)+'</b></td><td></td></tr></tbody></table></div>':'<div class="card empty">Every item is above its reorder level.</div>';
+}
+
+function logv(){
+  var l=S.log.slice(-100).reverse();
+  var lab={in:"Received",out:"Issued",adjust:"Adjusted"};
+  $("#app").innerHTML=l.length?'<div class="tw"><table><thead><tr><th>Date</th><th>Item</th><th>Type</th><th class="n">Change</th><th class="n">Balance</th><th>Reference</th><th>Note</th><th>Supplier</th><th>By</th></tr></thead><tbody>'+
+  l.map(function(m){return '<tr><td>'+new Date(m.t).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short"})+'</td><td>'+esc(m.name)+'</td><td>'+lab[m.type]+'</td><td class="n">'+(m.qty>0?"+":"")+fmt(m.qty)+' '+esc(m.unit)+'</td><td class="n">'+fmt(m.bal)+'</td><td>'+esc(m.ref)+'</td><td>'+esc(m.note)+'</td><td>'+esc(m.sup||"")+'</td><td>'+esc(NM[m.by]||"")+'</td></tr>'}).join("")+'</tbody></table></div>':'<div class="card empty">No movements recorded yet.</div>';
+}
+
+function showM(h){$("#box").innerHTML=h;$("#modal").classList.add("on")}
+function closeM(){$("#modal").classList.remove("on")}
+function openMove(id,type){
+  var opts=S.items.map(function(i){return '<option value="'+i.id+'"'+(i.id===id?' selected':'')+'>'+esc(i.name)+' ('+fmt(i.qty)+' '+esc(i.unit)+')</option>'}).join("");
+  showM('<h2>Record movement</h2><div class="f">Item<select id="m_i">'+opts+'</select></div>'+
+  '<div class="two"><div class="f">Type<select id="m_t"><option value="in"'+(type==="in"?" selected":"")+'>Receive (stock in)</option><option value="out"'+(type==="out"?" selected":"")+'>Issue (stock out)</option><option value="adjust">Stock count (set quantity)</option></select></div>'+
+  '<div class="f">Quantity<input id="m_q" type="number" min="0" step="any" inputmode="decimal"></div></div>'+
+  '<div class="f">Supplier (for leaf deliveries)<select id="m_s">'+supOpts()+'</select></div><div class="f">Reference (delivery note, dispatch no.)<input id="m_r"></div><div class="f">Note<input id="m_n"></div>'+
+  '<div class="err" id="err"></div><div class="acts"><button class="btn sec" onclick="closeM()">Cancel</button><button class="btn" onclick="doMove()">Save movement</button></div>');
+}
+function doMove(){var t=$("#m_t").value,q=parseFloat($("#m_q").value);send("POST","/api/movements",{item:$("#m_i").value,type:t,qty:q,ref:$("#m_r").value.trim(),note:$("#m_n").value.trim(),sup:t==="in"?$("#m_s").value:""})}
+function openItem(id){
+  var it=S.items.filter(function(i){return i.id===id})[0]||{name:"",cat:CATS[0],loc:"",unit:"kg",qty:0,reorder:0,cost:0,expiry:""};
+  showM('<h2>'+(id?"Edit item":"Add item")+'</h2><div class="f">Name<input id="a_n" value="'+esc(it.name)+'"></div>'+
+  '<div class="two"><div class="f">Category<select id="a_c">'+CATS.map(function(c){return '<option'+(c===it.cat?" selected":"")+'>'+esc(c)+'</option>'}).join("")+'</select></div>'+
+  '<div class="f">Location<input id="a_l" value="'+esc(it.loc)+'"></div>'+
+  '<div class="f">Unit<select id="a_u">'+["kg","L","pcs"].map(function(u){return '<option'+(u===it.unit?" selected":"")+'>'+u+'</option>'}).join("")+'</select></div>'+
+  '<div class="f">Cost per unit (KES)<input id="a_k" type="number" min="0" step="any" value="'+it.cost+'"></div>'+
+  (id?'':'<div class="f">Opening quantity<input id="a_q" type="number" min="0" step="any" value="0"></div>')+
+  '<div class="f">Reorder level<input id="a_r" type="number" min="0" step="any" value="'+it.reorder+'"></div></div>'+
+  '<div class="f">Expiry date (optional)<input id="a_e" type="date" value="'+esc(it.expiry)+'"></div>'+
+  '<div class="err" id="err"></div><div class="acts"><button class="btn sec" onclick="closeM()">Cancel</button><button class="btn" onclick="doItem(\''+(id||"")+'\')">Save item</button></div>');
+}
+function doItem(id){var f={name:$("#a_n").value.trim(),cat:$("#a_c").value,loc:$("#a_l").value.trim(),unit:$("#a_u").value,cost:parseFloat($("#a_k").value)||0,reorder:parseFloat($("#a_r").value)||0,expiry:$("#a_e").value};if(!id)f.qty=parseFloat($("#a_q").value)||0;send(id?"PUT":"POST","/api/items"+(id?"/"+id:""),f)}
+
+var pad=function(n){return(n<10?"0":"")+n};
+function wkOf(d){var x=new Date(d||Date.now()),t=new Date(Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())),n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);var y=t.getUTCFullYear();return y+"-"+pad(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7))}
+var saleLab=function(k){var p=k.split("-");return"Sale "+(+p[1])+"/"+p[0]};
+var pc=function(x){return x==null?"-":x.toFixed(1)+"%"};
+function yl(g,w,m){g=+g||0;w=+w||0;m=+m||0;return{wl:g&&w?(1-w/g)*100:null,mw:w&&m?m/w*100:null,y:g&&m?m/g*100:null,r:g&&m?g/m:null}}
+
+function mgr(){return !!ME&&ME.role==="Manager"}
+
+async function sampleData(){try{await api("POST","/api/sample");await refresh()}catch(e){$("#who").textContent=e.message}}
+function supOpts(sel){return '<option value="">None</option>'+S.suppliers.map(function(s){return '<option'+(s.name===sel?" selected":"")+'>'+esc(s.name)+'</option>'}).join("")}
+var btns=function(fn,lab){return '<div class="err" id="err"></div><div class="acts"><button class="btn sec" onclick="closeM()">Cancel</button><button class="btn" onclick="'+fn+'">'+lab+'</button></div>'};
+var numIn=function(id,lab,ex){return '<div class="f">'+lab+'<input id="'+id+'" type="number" min="0" step="any" inputmode="decimal"'+(ex||"")+'></div>'};
+function itemById(id){return S.items.filter(function(i){return i.id===id})[0]}
+
+/* Yield and batches */
+function calc(){
+  var y=yl($("#c_g").value,$("#c_w").value,$("#c_m").value);
+  $("#yo").innerHTML='<div class="kpis" style="margin:10px 0 0"><div class="kpi"><b>'+pc(y.wl)+'</b><span>Lost in withering</span></div><div class="kpi"><b>'+pc(y.mw)+'</b><span>Made tea from withered leaf</span></div><div class="kpi"><b>'+pc(y.y)+'</b><span>Overall yield from green leaf</span></div><div class="kpi"><b>'+(y.r==null?"-":y.r.toFixed(2)+" kg")+'</b><span>Green leaf per kg made tea</span></div></div>';
+}
+function batches(){
+  var tg=0,tm=0;S.batches.forEach(function(x){tg+=x.g;tm+=x.m});
+  var rows=S.batches.slice().reverse().map(function(b){var y=yl(b.g,b.w,b.m);return '<tr><td><b>'+esc(b.lot)+'</b></td><td>'+b.date+'</td><td class="n">'+fmt(b.g)+'</td><td class="n">'+(b.w?fmt(b.w):"-")+'</td><td class="n">'+fmt(b.m)+'</td><td class="n">'+pc(y.wl)+'</td><td class="n">'+pc(y.y)+'</td><td class="n">'+(y.r?y.r.toFixed(2):"-")+'</td><td>'+esc(b.sup||"")+'</td><td>'+esc(NM[b.by]||"")+'</td></tr>'}).join("");
+  $("#app").innerHTML='<div class="card" style="margin-bottom:12px"><h2>Yield calculator</h2><div class="two" style="grid-template-columns:repeat(3,1fr)">'+numIn("c_g","Green leaf (kg)",' oninput="calc()"')+numIn("c_w","Withered leaf (kg)",' oninput="calc()"')+numIn("c_m","Made tea (kg)",' oninput="calc()"')+'</div><div id="yo"></div></div>'+
+  '<div class="ctl"><button class="btn" onclick="openBatch()">Record batch</button><span class="mu">Average yield across all batches: '+pc(tg?tm/tg*100:null)+'</span></div>'+
+  (rows?'<div class="tw"><table><thead><tr><th>Lot number</th><th>Date</th><th class="n">Green leaf kg</th><th class="n">Withered kg</th><th class="n">Made tea kg</th><th class="n">Withering loss</th><th class="n">Yield</th><th class="n">Leaf per kg</th><th>Supplier</th><th>By</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No batches yet. Record a batch to issue green leaf and receive made tea under one lot number.</div>');
+  calc();
+}
+function nextLot(d){var k=wkOf(d),c=S.batches.filter(function(x){return wkOf(x.date)===k}).length+1;return "LOT-"+k.slice(2,4)+k.slice(5)+"-"+pad(c)}
+function openBatch(){
+  var ts=S.items.filter(function(i){return i.cat==="Made tea"});
+  showM('<h2>Record batch</h2><div class="two"><div class="f">Date<input id="b_d" type="date" value="'+today()+'" onchange="$(\'#b_l\').textContent=nextLot(this.value)"></div><div class="f">Lot number<b id="b_l" style="color:var(--tx);padding:8px 0">'+nextLot()+'</b></div>'+
+  numIn("b_g","Green leaf used (kg)")+numIn("b_w","Withered leaf (kg, optional)")+'</div><div class="f">Main supplier (optional)<select id="b_s">'+supOpts()+'</select></div>'+
+  '<div class="mu" style="margin:6px 0">Made tea produced (kg)</div><div class="two">'+ts.map(function(i){return '<div class="f">'+esc(i.name)+'<input class="b_o" data-id="'+i.id+'" type="number" min="0" step="any" inputmode="decimal"></div>'}).join("")+'</div>'+btns("doBatch()","Save batch"));
+}
+function doBatch(){var outs=[];document.querySelectorAll(".b_o").forEach(function(e){var k=parseFloat(e.value)||0;if(k>0)outs.push({id:e.dataset.id,kg:k})});send("POST","/api/batches",{date:$("#b_d").value||today(),g:parseFloat($("#b_g").value),w:parseFloat($("#b_w").value)||0,sup:$("#b_s").value,outs:outs})}
+
+/* Weekly sales */
+var sw="";
+function sales(){
+  var cur=wkOf(),k={};k[cur]=1;S.sales.forEach(function(s){k[s.wk]=1});
+  var ks=Object.keys(k).sort().reverse();if(!sw||!k[sw])sw=cur;
+  var L=S.sales.filter(function(s){return s.wk===sw}),kg=0,rev=0;L.forEach(function(s){kg+=s.qty;rev+=s.qty*s.price});
+  var hist=ks.map(function(w){var a=S.sales.filter(function(s){return s.wk===w}),q=0,r=0;a.forEach(function(s){q+=s.qty;r+=s.qty*s.price});return '<tr><td><b>'+saleLab(w)+'</b></td><td class="n">'+a.length+'</td><td class="n">'+fmt(q)+' kg</td><td class="n">'+money(r)+'</td></tr>'}).join("");
+  $("#app").innerHTML='<div class="ctl"><select onchange="sw=this.value;sales()">'+ks.map(function(w){return '<option value="'+w+'"'+(w===sw?" selected":"")+'>'+saleLab(w)+(w===cur?" (this week)":"")+'</option>'}).join("")+'</select><button class="btn" onclick="openSale()">Add sale line</button><button class="btn sec" onclick="printReport()">Print report</button><a class="btn sec mgr" style="text-decoration:none" href="/api/export/sales.csv?wk='+sw+'">Download CSV</a></div>'+
+  '<div class="kpis"><div class="kpi"><b>'+saleLab(sw)+'</b><span>Weekly sale number</span></div><div class="kpi"><b>'+fmt(kg)+' kg</b><span>Sold this sale</span></div><div class="kpi"><b>'+money(rev)+'</b><span>Revenue</span></div><div class="kpi"><b>'+(kg?money(rev/kg):"-")+'</b><span>Average price per kg</span></div></div>'+
+  (L.length?'<div class="tw"><table><thead><tr><th>Line</th><th>Date</th><th>Item</th><th>Lot</th><th>Buyer</th><th class="n">Quantity</th><th class="n">Price per kg</th><th class="n">Amount</th></tr></thead><tbody>'+L.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.date+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.lot||"-")+'</td><td>'+esc(s.buyer)+'</td><td class="n">'+fmt(s.qty)+' kg</td><td class="n">'+fmt(s.price)+'</td><td class="n">'+money(s.qty*s.price)+'</td></tr>'}).join("")+'</tbody></table></div>':'<div class="card empty">No lines in '+saleLab(sw)+' yet. Add a sale line to record tea sold this week.</div>')+
+  '<h2 style="font-size:15px;margin:18px 0 8px">All weekly sales</h2><div class="tw"><table><thead><tr><th>Sale</th><th class="n">Lines</th><th class="n">Quantity</th><th class="n">Revenue</th></tr></thead><tbody>'+hist+'</tbody></table></div>';
+}
+function weekRange(k){var y=+k.slice(0,4),w=+k.slice(5),j=new Date(Date.UTC(y,0,4)),dow=j.getUTCDay()||7;j.setUTCDate(j.getUTCDate()-dow+1+(w-1)*7);var e=new Date(j);e.setUTCDate(e.getUTCDate()+6);var f=function(x){return x.toLocaleDateString("en-KE",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})};return f(j)+" to "+f(e)}
+function printReport(){
+  var L=S.sales.filter(function(s){return s.wk===sw});
+  if(!L.length){$("#who").textContent="No sale lines to print for "+saleLab(sw)+".";return}
+  var kg=0,rev=0,byT={},byB={};
+  L.forEach(function(s){var a=s.qty*s.price;kg+=s.qty;rev+=a;(byT[s.name]=byT[s.name]||[0,0]);byT[s.name][0]+=s.qty;byT[s.name][1]+=a;(byB[s.buyer]=byB[s.buyer]||[0,0]);byB[s.buyer][0]+=s.qty;byB[s.buyer][1]+=a});
+  var sum=function(o,h){return '<table><thead><tr><th>'+h+'</th><th class="n">Quantity kg</th><th class="n">Amount (KES)</th></tr></thead><tbody>'+Object.keys(o).map(function(k){return '<tr><td>'+esc(k)+'</td><td class="n">'+fmt(o[k][0])+'</td><td class="n">'+fmt(o[k][1])+'</td></tr>'}).join("")+'</tbody></table>'};
+  $("#report").innerHTML='<h1>Weekly sale report</h1><p><b>'+saleLab(sw)+'</b> &nbsp; '+weekRange(sw)+'</p>'+
+  '<table><thead><tr><th>Line</th><th>Date</th><th>Tea</th><th>Lot</th><th>Buyer</th><th class="n">Quantity kg</th><th class="n">Price per kg</th><th class="n">Amount (KES)</th></tr></thead><tbody>'+L.map(function(s,i){return '<tr><td>'+(i+1)+'</td><td>'+s.date+'</td><td>'+esc(s.name)+'</td><td>'+esc(s.lot||"-")+'</td><td>'+esc(s.buyer)+'</td><td class="n">'+fmt(s.qty)+'</td><td class="n">'+fmt(s.price)+'</td><td class="n">'+fmt(s.qty*s.price)+'</td></tr>'}).join("")+'<tr><td colspan="5"><b>Total</b></td><td class="n"><b>'+fmt(kg)+'</b></td><td class="n"><b>'+fmt(rev/kg)+'</b></td><td class="n"><b>'+fmt(rev)+'</b></td></tr></tbody></table>'+
+  '<h2>By tea</h2>'+sum(byT,"Tea")+'<h2>By buyer</h2>'+sum(byB,"Buyer")+
+  '<p style="margin-top:36px">Prepared by: '+esc(ME.name)+', '+new Date().toLocaleDateString("en-KE")+'</p><p style="margin-top:30px">Approved by: ______________________ &nbsp; Signature: ______________________ &nbsp; Date: ____________</p>';
+  window.print();
+}
+function openSale(){
+  var ts=S.items.filter(function(i){return i.cat==="Made tea"});
+  showM('<h2>Add sale line</h2><div class="f">Tea<select id="s_i">'+ts.map(function(i){return '<option value="'+i.id+'">'+esc(i.name)+' ('+fmt(i.qty)+' '+esc(i.unit)+')</option>'}).join("")+'</select></div>'+
+  '<div class="two">'+numIn("s_q","Quantity (kg)")+numIn("s_p","Price per kg (KES)")+'<div class="f">Sale date<input id="s_d" type="date" value="'+today()+'"></div><div class="f">Lot number<select id="s_l"><option value="">None</option>'+S.batches.map(function(b){return '<option>'+esc(b.lot)+'</option>'}).join("")+'</select></div></div>'+
+  '<div class="f">Buyer<input id="s_b"></div>'+btns("doSale()","Save sale line"));
+}
+function doSale(){sw="";send("POST","/api/sales",{item:$("#s_i").value,qty:parseFloat($("#s_q").value),price:parseFloat($("#s_p").value),buyer:$("#s_b").value.trim(),date:$("#s_d").value||today(),lot:$("#s_l").value})}
+
+/* Suppliers */
+function sup(){
+  var rows=S.suppliers.map(function(s){var d=S.log.filter(function(l){return l.sup===s.name&&l.type==="in"}),kg=d.reduce(function(a,l){return a+l.qty},0);return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+esc(s.phone||"-")+'</td><td class="n">'+d.length+'</td><td class="n">'+fmt(kg)+'</td><td>'+(d.length?new Date(d[d.length-1].t).toLocaleDateString("en-KE"):"-")+'</td></tr>'}).join("");
+  $("#app").innerHTML='<div class="ctl"><button class="btn" onclick="openSup()">Add supplier</button><span class="mu">Choose a supplier when you receive leaf in Record movement.</span></div>'+(rows?'<div class="tw"><table><thead><tr><th>Supplier</th><th>Phone</th><th class="n">Deliveries</th><th class="n">Total received</th><th>Last delivery</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="card empty">No suppliers yet. Add your first supplier.</div>');
+}
+function openSup(){showM('<h2>Add supplier</h2><div class="f">Name<input id="p_n"></div><div class="f">Phone<input id="p_p" type="tel"></div>'+btns("doSup()","Save supplier"))}
+function doSup(){send("POST","/api/suppliers",{name:$("#p_n").value.trim(),phone:$("#p_p").value.trim()})}
+
+/* Team */
+function team(){
+  var roleSel=function(id,r){return '<select onchange="setRole(\''+id+'\',this.value)"><option'+(r==="Manager"?" selected":"")+'>Manager</option><option'+(r==="Clerk"?" selected":"")+'>Clerk</option></select>'};
+  $("#app").innerHTML='<p class="mu">Managers edit items, manage users, export data and load sample data. Clerks record movements, batches, sales and suppliers. Disabled users cannot sign in but stay in the history. Users with recorded activity can only be disabled, not deleted.</p><div class="tw"><table><thead><tr><th>Name</th><th>Username</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody>'+S.users.map(function(u){var me=u.id===ME.id;return '<tr><td>'+esc(u.name)+(me?" (you)":"")+'</td><td>'+esc(u.username)+'</td><td>'+(me?esc(u.role):roleSel(u.id,u.role))+'</td><td><span class="pill '+(u.active?"ok":"bad")+'">'+(u.active?"Active":"Disabled")+'</span></td><td>'+(me?"":'<button class="btn sm sec" onclick="resetPw(\''+u.id+'\')">Reset password</button> <button class="btn sm sec" onclick="setActive(\''+u.id+'\','+(!u.active)+')">'+(u.active?"Disable":"Enable")+'</button> <button class="btn sm sec" onclick="askDel(\''+u.id+'\',\''+esc(u.name).replace(/'/g,"")+'\')">Delete</button>')+'</td></tr>'}).join("")+'</tbody></table></div><div class="card" style="margin-top:12px"><h2>Add a user</h2><div class="two"><div class="f">Full name<input id="u_n"></div><div class="f">Username<input id="u_u" autocapitalize="none"></div><div class="f">Temporary password (8+ characters)<input id="u_p" type="text"></div><div class="f">Role<select id="u_r"><option>Clerk</option><option>Manager</option></select></div></div><div class="err" id="err"></div><button class="btn" onclick="addUser()">Add user</button><p class="mu" style="margin:8px 0 0">New users must change this password at first sign-in.</p></div>';
+}
+function setActive(id,on){send("PUT","/api/users/"+id,{active:on})}
+function askDel(id,name){showM('<h2>Delete user</h2><p>Delete <b>'+name+'</b>? This cannot be undone. If they have recorded any activity, disable the account instead.</p>'+btns("doDel('"+id+"')","Delete user"))}
+function doDel(id){send("DELETE","/api/users/"+id)}
+function setRole(id,r){send("PUT","/api/users/"+id,{role:r})}
+function addUser(){send("POST","/api/users",{name:$("#u_n").value,username:$("#u_u").value,password:$("#u_p").value,role:$("#u_r").value})}
+function resetPw(id){showM('<h2>Reset password</h2><div class="f">New temporary password (8+ characters)<input id="r_p" type="text"></div>'+btns("doReset('"+id+"')","Save password"))}
+function doReset(id){send("PUT","/api/users/"+id,{password:$("#r_p").value})}
+
+
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+boot();
+</script>
+</body>
+</html>
